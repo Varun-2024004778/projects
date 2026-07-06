@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Calculator</title>
+  <style>
+    body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #f2f2f2; font-family: Arial; }
+    .calculator { width: 260px; background: white; padding: 15px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.2); }
+    .display { width: 100%; height: 50px; background: #222; color: white; font-size: 22px; text-align: right; padding: 10px; box-sizing: border-box; border-radius: 5px; margin-bottom: 10px; }
+    .buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    button { padding: 15px; font-size: 18px; border: none; border-radius: 5px; background: #e0e0e0; cursor: pointer; }
+    button:hover { background: #ccc; }
+    .operator { background: #ffb74d; }
+    .equal { background: #4caf50; color: white; grid-column: span 2; }
+    .clear { background: #e53935; color: white; }
+  </style>
+</head>
+<body>
+<div class="calculator">
+  <form action="/calculate" method="POST">
+    <input type="text" name="expression" class="display" value="{{ result if result is not none else '' }}">
+    <div class="buttons">
+      <button type="button" onclick="document.querySelector('.display').value=''">C</button>
+      <button type="button" onclick="document.querySelector('.display').value += '/'">/</button>
+      <button type="button" onclick="document.querySelector('.display').value += '*'">*</button>
+      <button type="button" onclick="document.querySelector('.display').value += '-'">-</button>
+
+      <button type="button" onclick="document.querySelector('.display').value += '7'">7</button>
+      <button type="button" onclick="document.querySelector('.display').value += '8'">8</button>
+      <button type="button" onclick="document.querySelector('.display').value += '9'">9</button>
+      <button type="button" onclick="document.querySelector('.display').value += '+'">+</button>
+
+      <button type="button" onclick="document.querySelector('.display').value += '4'">4</button>
+      <button type="button" onclick="document.querySelector('.display').value += '5'">5</button>
+      <button type="button" onclick="document.querySelector('.display').value += '6'">6</button>
+      <button type="button" onclick="document.querySelector('.display').value += '1'">1</button>
+
+      <button type="button" onclick="document.querySelector('.display').value += '2'">2</button>
+      <button type="button" onclick="document.querySelector('.display').value += '3'">3</button>
+      <button type="button" onclick="document.querySelector('.display').value += '0'">0</button>
+
+      <button type="submit" class="equal">=</button>
+    </div>
+  </form>
+</div>
+</body>
+</html>
